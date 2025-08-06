@@ -1100,22 +1100,85 @@ evaluates its performance, and saves a plot comparing actual vs. predicted price
         </div>
     </section>
 
+    <style>
+         .legacy-card {
+      opacity: 0;
+      transform: translateY(40px);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      padding: 32px;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      max-width: 600px;
+      text-align: center;
+      transition: border-color 1s ease;
+    }
+
+    .legacy-card h2 {
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    .legacy-card p {
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    /* Fade + Slide Up */
+    @keyframes fadeSlideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Glow Animation */
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(0, 255, 190, 0.4), 0 0 16px rgba(0, 255, 190, 0.2);
+        border-color: rgba(0, 255, 190, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 16px rgba(0, 255, 190, 0.6), 0 0 24px rgba(0, 255, 190, 0.4);
+        border-color: rgba(0, 255, 190, 0.6);
+      }
+    }
+
+    .animate-in {
+      animation: fadeSlideIn 1.2s ease-out forwards, glowPulse 3s ease-in-out infinite;
+    }
+    </style>
+
         <!-- Timeline Section -->
     <section class="py-16 px-4">
         <div class="container mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4">
+            <div class="text-center mb-16 legacy-card" id="legacy2025" >
+                <h2 class="text-3xl md:text-4xl animate-fade-slide font-serif font-bold mb-4">
                     The <span class="text-nitda-gold">Legacy</span> Timeline
                 </h2>
                 <p class="text-nitda-light max-w-2xl mx-auto">
                     How this assignment portal will stand the test of time and become a benchmark in academic technology
                 </p>
             </div>
-            
+             <script>
+    const observer2 = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-in');
+          observer.unobserve(entry.target); // Animate only once
+        }
+      });
+    });
+
+    const legacyCard = document.getElementById('legacy2025');
+    observer2.observe(legacyCard);
+  </script>
+    
             <div class="timeline max-w-4xl mx-auto">
-                <div class="grid grid-cols-2 gap-12">
+                <div class="grid gap-12">
                     <!-- Timeline Item 1 -->
-                    <div class="timeline-item relative">
+                    <div class="timeline-item relative  animate-fade-slide">
                         <div class="timeline-dot"></div>
                         <div class="glass-card p-6 rounded-xl overflow-x-auto">
                             <h3 class="text-xl font-bold mb-2 text-nitda-gold">2025 - Launch</h3>
@@ -1251,14 +1314,56 @@ evaluates its performance, and saves a plot comparing actual vs. predicted price
 
 
       <!-- Home Button - Add to your education page template -->
-<a href="./index.html" class="fixed bottom-6 left-6 z-40">
+<!-- <a href="./index.html" class="fixed bottom-6 left-6 z-40 ">
   <button class="flex items-center space-x-2 bg-white border-2 border-[#1e3a8a] text-[#1e3a8a] font-bold py-3 px-4 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:scale-105 hover:bg-[#1e3a8a]/10">
     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
     </svg>
     <span>Home </span>
   </button>
+</a> -->
+
+<!-- Home Button (NITDA Standard + Annotated + Accessible) -->
+<a href="./index.html" aria-label="Go to homepage" 
+   class="fixed bottom-6 left-6 z-40">
+  
+  <button type="button"
+    class="flex items-center gap-2
+           bg-white                             /* white background */
+           border-2 border-[#1e3a8a]            /* deep blue border (Nigerian gov color) */
+           text-[#1e3a8a]                       /* matching blue text */
+           font-semibold                        /* clear bold text */
+           py-2.5 px-4                          /* balanced padding */
+           rounded-full                         /* pill-shaped button */
+           shadow-md                            /* soft shadow */
+           hover:shadow-lg                      /* stronger shadow on hover */
+           transition-all duration-300          /* smooth transition */
+           transform hover:scale-105            /* gentle scale up on hover */
+           hover:bg-[#1e3a8a]/10                /* light blue hover background */
+           focus:outline-none                   /* removes default focus outline */
+           focus:ring-2 focus:ring-[#1e3a8a]    /* accessible blue ring */
+           focus:ring-offset-2">
+
+    <!-- Icon (Home symbol) -->
+    <svg xmlns="http://www.w3.org/2000/svg"
+         class="h-5 w-5"
+         fill="none"
+         viewBox="0 0 24 24"
+         stroke="currentColor"
+         aria-hidden="true">
+      <path stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 
+            01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 
+            011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+    </svg>
+
+    <!-- Visible label (optional hide on small screens) -->
+    <span class="sr-only md:not-sr-only">Home</span>
+  </button>
 </a>
+
 
 
 
